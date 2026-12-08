@@ -1,0 +1,62 @@
+.pf-refresh .pf-nav__list { mask-image: none; padding: 4px; }
+.pf-refresh .pf-nav__list a, .pf-refresh .pf-nav__cta, .pf-refresh .pf-nav__brand { min-height: 44px; }
+.pf-refresh .pf-nav__list a { padding-inline: clamp(8px, 1.25vw, 12px); }
+.pf-refresh .pf-nav__brand { margin-right: auto; }
+.pf-refresh .pf-nav__list { margin-inline-start: 0; }
+.pf-skip { position: absolute; top: 8px; left: 8px; z-index: 950; padding: 8px 16px; background: var(--pf-lime); color: var(--pf-ink); }
+.pf-skip:not(:focus) { clip-path: inset(50%); }
+.pf-refresh :where(main a):focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.pf-refresh .work .role { color: var(--mute); }
+.pf-refresh .work p { word-break: keep-all; overflow-wrap: anywhere; }
+.pf-refresh .totals-caption { margin-top: var(--s3); color: var(--mute); font-size: .875rem; }
+.pf-refresh .archive-callout { margin-top: var(--s6); }
+.pf-refresh .archive-callout .btn { min-height: 44px; }
+.pf-refresh .site-work-title { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.15; letter-spacing: -.04em; }
+.pf-refresh .work-thumb--landing img { object-fit: contain; background: #fff; }
+.pf-refresh .works .work { display: grid; }
+.pf-subpage {
+  --pf-measure: 74rem;
+  --pf-gutter: clamp(1.25rem, 5vw, 3.5rem);
+  --pf-space: clamp(3rem, 7vw, 5rem);
+  --pf-muted: #585b53;
+  background: var(--pf-cream);
+  color: var(--pf-ink);
+  font: 1rem/1.65 var(--pf-sans);
+  margin: 0;
+}
+.pf-subpage *, .pf-subpage *::before, .pf-subpage *::after { box-sizing: border-box; }
+.pf-subpage h1, .pf-subpage h2, .pf-subpage p, .pf-subpage figure { margin: 0; }
+.pf-subpage a { color: inherit; }
+.pf-subpage .pf-nav__list a[aria-current] { color: var(--pf-ink); }
+.pf-subpage .pf-nav__list a { color: var(--pf-on-ink-2); }
+.pf-platform { max-width: var(--pf-measure); margin-inline: auto; padding-inline: var(--pf-gutter); }
+.pf-subhero { padding-block: var(--pf-space); }
+.pf-subhero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); letter-spacing: -.055em; line-height: 1.08; }
+.pf-subhero p { margin-top: 1rem; max-width: 40rem; font-size: 1.125rem; word-break: keep-all; }
+.pf-subhero .sub-status { display: inline-block; padding: .25rem .625rem; margin-bottom: 1rem; background: var(--pf-lime); color: var(--pf-ink); font-size: .875rem; font-weight: 700; }
+.pf-archive-list { padding: 0; margin: 0; list-style: none; }
+.pf-archive-list > li, .pf-detail-block { border-top: 1px solid var(--pf-line); }
+.pf-archive-list > li:last-child { border-bottom: 1px solid var(--pf-line); }
+.pf-archive-row, .pf-detail-block { padding-block: 1.5rem; }
+.pf-archive-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .375rem 1rem; }
+.pf-archive-row h2, .pf-detail-block h2 { font-size: 1.375rem; letter-spacing: -.035em; line-height: 1.25; }
+.pf-archive-row p { grid-column: 1 / -1; word-break: keep-all; }
+.pf-archive-row .state { color: var(--pf-muted); font-size: .875rem; text-align: end; }
+.pf-detail-block p { margin-top: .5rem; }
+.pf-subpage .project-links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; grid-column: 1 / -1; }
+.pf-subpage .text-link { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .25em; }
+.pf-subpage .detail-media { margin-top: 1.5rem; }
+.pf-subpage .detail-media img { display: block; max-width: 100%; height: auto; border: 1px solid var(--pf-line); border-radius: .5rem; }
+.pf-subpage .detail-media img.phone { max-width: min(100%, 18rem); }
+.pf-subpage .detail-media figcaption { color: var(--pf-muted); margin-top: .5rem; }
+.pf-subpage .pf-foot { margin-top: var(--pf-space); }
+.pf-refresh .current-links { display: flex; gap: .5rem 1rem; flex-wrap: wrap; margin-top: 1rem; }
+.pf-refresh .current-links a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 480px) {
+  .pf-refresh .pf-nav__in { gap: 4px; flex-wrap: wrap; }
+  .pf-refresh .pf-nav__brand { font-size: .875rem; }
+  .pf-refresh .pf-nav__brand b { display: none; }
+  .pf-refresh .pf-nav__list { padding-inline: 3px; gap: 1px; }
+  .pf-refresh .pf-nav__list a { padding-inline: 7px; font-size: .8125rem; }
+}
