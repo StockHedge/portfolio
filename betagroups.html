@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111311">
+<title>베타그룹스 — AI 사용자 테스트 서비스 | 강지호 포트폴리오</title>
+<meta name="description" content="웹과 모바일 게임을 테스터 관점으로 실행하고, 화면과 사용자 흐름을 바탕으로 개선 근거를 정리하는 베타그룹스 개발 기록.">
+<link rel="canonical" href="https://stockhedge.github.io/portfolio/betagroups.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="강지호 포트폴리오">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://stockhedge.github.io/portfolio/betagroups.html">
+<meta property="og:title" content="베타그룹스 — AI 사용자 테스트 서비스">
+<meta property="og:description" content="웹과 게임 테스트를 실제 사용자 여정, 화면 기록, 채점 근거로 연결한 베타그룹스의 제품 개발 기록.">
+<meta property="og:image" content="https://stockhedge.github.io/portfolio/assets/img/profile.jpg">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/Pretendard-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/Pretendard-700.woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/shell.css">
+<link rel="stylesheet" href="assets/css/refresh.css">
+<link rel="stylesheet" href="assets/css/betagroups.css">
+</head>
+<body class="pf-refresh pf-betagroups">
+<a class="pf-beta-skip" href="#main-content">본문 건너뛰기</a>
+<nav class="pf-nav" aria-label="포트폴리오 내비게이션">
+  <div class="pf-nav__in">
+    <a class="pf-nav__brand" href="index.html"><span class="pf-nav__mark" aria-hidden="true"></span>강지호&nbsp;<b>Portfolio</b></a>
+    <ul class="pf-nav__list">
+      <li><a href="index.html">프로필</a></li>
+      <li><a href="finple.html">핀플</a></li>
+      <li><a href="betagroups.html" aria-current="page">베타그룹스</a></li>
+      <li><a href="archive.html">아카이브</a></li>
+    </ul>
+    <a class="pf-nav__cta" href="mailto:jihono55@gmail.com">연락하기</a>
+  </div>
+</nav>
+
+<main id="main-content" tabindex="-1">
+  <header class="pf-beta-hero">
+    <div class="pf-beta-width">
+      <span class="pf-beta-overline">BetaGroups / AI user testing</span>
+      <h1 class="pf-beta-headline">사람이 쓰는 흐름으로<br>제품을 살펴봅니다.</h1>
+      <p class="pf-beta-lede">베타그룹스는 웹 서비스의 공개 화면을 직접 탐색하고, 사용자가 겪을 장면을 테스터별로 기록하는 AI 사용자 테스트 도구입니다. 주문부터 브라우저 조작과 결과 리포트까지 혼자 설계하고 만들었습니다.</p>
+      <ul class="pf-beta-status" aria-label="프로젝트 상태">
+        <li>로컬 실행과 보호 QA 검증</li>
+        <li>SaaS는 공개 전 점검 중</li>
+        <li>웹 서비스, Android 게임</li>
+      </ul>
+      <figure class="pf-beta-hero-image">
+        <img src="assets/betagroups/landing.webp" width="1280" height="800" fetchpriority="high" alt="로컬 전시용 베타그룹스 랜딩 화면">
+        <figcaption>2026년 12월 8일 로컬에서 렌더링한 랜딩 화면입니다. 샘플 콘텐츠를 사용한 전시용 시연을 담고 있습니다.</figcaption>
+      </figure>
+      <dl class="pf-beta-scoreboard" aria-label="최근 검증 수치">
+        <div class="pf-beta-score"><dt>보호 QA의 사용자 여정</dt><dd>3개</dd></div>
+        <div class="pf-beta-score"><dt>한 주문에서 확인한 클릭</dt><dd>24회</dd></div>
+        <div class="pf-beta-score"><dt>주문과 리포트 지원 언어</dt><dd>22개</dd></div>
+        <div class="pf-beta-score"><dt>로컬 모의 주문과 복구 검사</dt><dd>279개</dd></div>
+      </dl>
+      <p class="pf-beta-footnote">2026년 12월 8일 제품 점검 기록 기준입니다.</p>
+    </div>
+  </header>
+
+  <section class="pf-beta-section" aria-labelledby="beta-product-title">
+    <div class="pf-beta-width">
+      <div class="pf-beta-section-head">
+        <span class="pf-beta-count">01 / WHY</span>
+        <div>
+          <h2 id="beta-product-title">자동화된 검사와 사용자의 경험 사이를 잇습니다.</h2>
+          <p>기능 테스트는 버튼이 동작하는지 알려 줍니다. 베타그룹스는 화면을 어떤 순서로 만났는지, 어디서 멈췄는지, 의도한 결과와 무엇이 달랐는지까지 연결해 봅니다.</p>
+        </div>
+      </div>
+      <div class="pf-beta-split">
+        <article class="pf-beta-panel">
+          <h3>문제</h3>
+          <p>설명 없는 화면, 읽기 어려운 문구, 어긋난 일정처럼 사용자에게 불편한 지점은 기능의 응답만 확인하는 검사로 지나갈 수 있습니다. 사람 테스터 모집에는 시간과 조율 비용이 듭니다.</p>
+        </article>
+        <article class="pf-beta-panel">
+          <h3>접근</h3>
+          <p>목표 과정을 정하고 브라우저에서 페이지를 확인합니다. 클릭과 화면 변화, 기준에 맞지 않은 기대 결과를 테스터 평가와 묶어 다시 확인할 수 있게 만듭니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-beta-section" aria-labelledby="beta-flow-title">
+    <div class="pf-beta-width">
+      <div class="pf-beta-section-head">
+        <span class="pf-beta-count">02 / FLOW</span>
+        <div>
+          <h2 id="beta-flow-title">주문에서 리포트까지 한 흐름으로</h2>
+          <p>사용자는 검사할 대상을 고르고, 베타그룹스는 대상의 종류와 접근 상태에 따라 시험을 진행합니다.</p>
+        </div>
+      </div>
+      <ol class="pf-beta-flow">
+        <li><span class="pf-beta-flow-number">01</span><h3>대상 설정</h3><p>사이트 주소, 이름, 확인하고 싶은 이용 흐름을 적습니다.</p></li>
+        <li><span class="pf-beta-flow-number">02</span><h3>테스터 구성</h3><p>서비스 유형에 맞춰 테스터와 평가 기준을 고릅니다.</p></li>
+        <li><span class="pf-beta-flow-number">03</span><h3>화면 관찰</h3><p>주요 화면과 클릭, 예상과 다른 응답을 여정별로 모읍니다.</p></li>
+        <li><span class="pf-beta-flow-number">04</span><h3>결과 검토</h3><p>점수, 근거가 있는 의견, 재현 가능한 화면 기록을 확인합니다.</p></li>
+      </ol>
+      <div class="pf-beta-picture-grid">
+        <figure class="pf-beta-shot">
+          <img src="assets/betagroups/detail-order.webp" width="768" height="1000" alt="로컬 시연용 주문 화면에서 검사할 사이트의 주소 유무를 선택하는 단계" loading="lazy">
+          <figcaption>검사할 주소를 확인하는 주문 단계의 로컬 시연입니다.</figcaption>
+        </figure>
+        <figure class="pf-beta-shot">
+          <img src="assets/betagroups/detail-progress.webp" width="768" height="1000" alt="예시 세션에서 주문 접수, 화면 수집, 저장된 화면 확인이 순서대로 표시된 로컬 진행 화면" loading="lazy">
+          <figcaption>예시 주문의 진행 단계를 보여 주는 로컬 시연입니다.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-beta-section" aria-labelledby="beta-work-title">
+    <div class="pf-beta-width">
+      <div class="pf-beta-section-head">
+        <span class="pf-beta-count">03 / MODES</span>
+        <div>
+          <h2 id="beta-work-title">웹부터 Android 게임까지 테스트 종류에 맞게</h2>
+          <p>같은 질문과 기준을 모두에게 적용하기보다, 웹 화면과 모바일 게임에 맞는 과정을 연결했습니다.</p>
+        </div>
+      </div>
+      <div class="pf-beta-feature-grid">
+        <article class="pf-beta-feature"><h3>웹 사용성 검사</h3><p>공개 웹사이트를 정해진 순서로 탐색하고, 방문한 화면과 결과를 기록합니다.</p></article>
+        <article class="pf-beta-feature"><h3>다국어 주문과 리포트</h3><p>주문 화면과 결과 리포트에서 한국어를 포함한 22개 언어를 선택할 수 있습니다.</p></article>
+        <article class="pf-beta-feature"><h3>테스터별 의견</h3><p>나이, 국가와 사용 맥락이 다른 페르소나별 평가를 한 화면에서 비교합니다.</p></article>
+        <article class="pf-beta-feature"><h3>Android 게임 플레이</h3><p>기기에서 게임을 직접 조작하고 플레이 장면을 모읍니다. 클라우드 게임 검사는 개발 범위에 들어 있지 않습니다.</p></article>
+        <article class="pf-beta-feature"><h3>근거가 있는 제안</h3><p>평가마다 확인한 화면과 사용자 행동을 연결해 개선 지점을 찾습니다.</p></article>
+        <article class="pf-beta-feature"><h3>실패도 기록</h3><p>로그인이나 화면 준비가 확인되지 않으면 사용 가능하다고 추측하지 않고 확인한 지점을 남깁니다.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-beta-section" aria-labelledby="beta-case-title">
+    <div class="pf-beta-width">
+      <article class="pf-beta-case">
+        <span class="pf-beta-case-kicker">2026.12 / PROTECTED QA CASE</span>
+        <h2 id="beta-case-title">일정 변경의 기대값과 실제 화면을 대조했습니다.</h2>
+        <p>재예약 흐름을 확인하고 세 여정에서 각 8회의 클릭을 기록했습니다. 수업 시간이 14시에서 10시로 바뀐 점을 화면 근거와 함께 표시했고, 나머지 두 여정의 결과도 따로 대조했습니다.</p>
+        <ul class="pf-beta-evidence">
+          <li><strong>3개 여정</strong>각 8회의 클릭과 브라우저 결과를 연결</li>
+          <li><strong>10시 / 14시</strong>기대 시간과 화면의 차이를 근거로 표시</li>
+          <li><strong>3명 평가</strong>테스터 의견과 총평을 별도로 정리</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="pf-beta-section" aria-labelledby="beta-report-title">
+    <div class="pf-beta-width pf-beta-report">
+      <figure class="pf-beta-shot">
+        <img src="assets/betagroups/detail-report.webp" width="1600" height="1000" alt="이전 AI 베타테스터 웹 리포트에서 전체 점수와 평가 항목별 근거를 함께 보여 주는 화면" loading="lazy">
+        <figcaption>이전 AI 베타테스터 버전에서 실제로 생성한 웹 평가 리포트입니다. 베타그룹스 최신 리포트 화면은 아닙니다.</figcaption>
+      </figure>
+      <div class="pf-beta-report-copy">
+        <span class="pf-beta-count">04 / EVIDENCE</span>
+        <h2 id="beta-report-title">점수 옆에 화면과 이유를 남깁니다.</h2>
+        <p>전체 점수 하나만으로는 무엇을 고쳐야 하는지 알기 어렵습니다. 평가 항목, 발견한 문제, 화면에서 본 근거를 함께 보여 주면 다음 작업과 다시 확인할 흐름이 분명해집니다.</p>
+        <ul>
+          <li>테스터별 평가와 요약</li>
+          <li>점수에 연결한 관찰 내용</li>
+          <li>다시 열어 확인할 화면 자료</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-beta-section" aria-labelledby="beta-choices-title">
+    <div class="pf-beta-width">
+      <div class="pf-beta-section-head">
+        <span class="pf-beta-count">05 / QUALITY</span>
+        <div>
+          <h2 id="beta-choices-title">접근 실패와 불확실성도 그대로 표시합니다.</h2>
+          <p>진단 결과에 확실하지 않은 부분까지 섞이면 제품팀이 잘못된 수정 결정을 내릴 수 있습니다. 베타그룹스는 준비된 범위와 확인되지 않은 범위를 구분합니다.</p>
+        </div>
+      </div>
+      <div class="pf-beta-split">
+        <article class="pf-beta-panel">
+          <h3>접근하지 못한 화면</h3>
+          <p>로그인이나 제한 화면의 소유 접근이 확인되지 않으면 채점을 진행하지 않습니다. 사용할 수 있는 공개 화면만 관찰하고, 전체 점수를 보류하는 상황을 주문과 결과에 남깁니다.</p>
+        </article>
+        <article class="pf-beta-panel">
+          <h3>이용자가 다시 볼 수 있는 근거</h3>
+          <p>클릭 대상, 응답과 기대 화면을 연결해 테스터가 관찰 근거를 다시 확인할 수 있게 했습니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-beta-section" aria-labelledby="beta-build-title">
+    <div class="pf-beta-width">
+      <div class="pf-beta-section-head">
+        <span class="pf-beta-count">06 / BUILD</span>
+        <div>
+          <h2 id="beta-build-title">제품과 공용 테스트 엔진을 함께 만들었습니다.</h2>
+          <p>주문 화면, 브라우저 실행, 평가와 리포트를 연결하는 시스템을 설계하고, 에러와 복구를 확인할 수 있는 검증 경로를 추가했습니다.</p>
+        </div>
+      </div>
+      <dl class="pf-beta-tech">
+        <dt>웹 화면</dt><dd>Next.js, React, TypeScript</dd>
+        <dt>테스트 실행</dt><dd>Playwright, Android adb, 공용 엔진, Python</dd>
+        <dt>평가 기준</dt><dd>페르소나 프롬프트, 가중치 루브릭, 관찰 근거 검증</dd>
+        <dt>입력 범위</dt><dd>공개 URL, 소유자가 제공한 보호 QA 접근 카드, 로컬 Android 게임</dd>
+        <dt>운영 및 보안</dt><dd>작업 상태와 결과 리포트, 실패 복구, 접근 범위 제한</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pf-beta-section" aria-labelledby="beta-now-title">
+    <div class="pf-beta-width">
+      <div class="pf-beta-section-head">
+        <span class="pf-beta-count">07 / STATUS</span>
+        <div>
+          <h2 id="beta-now-title">로컬에서 제품을 만들고 보호 QA에서 과정을 확인합니다.</h2>
+          <p>공개 베타를 준비하면서 보호 QA 웹에서 검사 주문과 리포트 열람을 검증했습니다. Android 게임은 로컬 실행과 시연을 통해 점검합니다.</p>
+          <ul class="pf-beta-updates">
+            <li>2026년 12월 8일, 같은 주문의 세 사용자 여정에서 총 24회의 클릭과 결과 근거를 확인했습니다.</li>
+            <li>로컬 모의 환경에서 새 주문, 진행 연결 복구, 리포트 열기 등 279개 검사를 통과했습니다.</li>
+          </ul>
+          <div class="pf-beta-links">
+            <a href="ai-beta-tester.html">이전 AI 베타테스터 기록 보기</a>
+            <a href="mailto:jihono55@gmail.com">프로젝트에 관해 문의하기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pf-foot">
+  <div class="pf-foot__in">
+    <nav class="pf-pager" aria-label="프로젝트 이동">
+      <a href="finple.html"><span class="pf-pager__k">대표 프로젝트</span><span class="pf-pager__v">핀플</span></a>
+      <a class="is-next" href="archive.html"><span class="pf-pager__k">둘러보기</span><span class="pf-pager__v">프로젝트 아카이브 <span aria-hidden="true">→</span></span></a>
+    </nav>
+    <div class="pf-foot__meta">
+      <span>© 2026 강지호</span>
+      <a href="mailto:jihono55@gmail.com">jihono55@gmail.com</a>
+      <a href="index.html">프로필</a>
+      <span class="pf-sp">로컬 및 보호 QA 상태 기준</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

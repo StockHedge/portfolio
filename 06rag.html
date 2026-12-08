@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>06RAG — 사내 문서 RAG 시스템 | 강지호 포트폴리오</title>
-<meta name="description" content="민트투자자문 공모주·IPO 업무 문서에 자연어로 질의하면 원본 수치를 그대로 인용해 답하는 사내 RAG. 파싱→표 인지 청킹→하이브리드 검색→재순위→생성→자가검증. Cloud Run · BigQuery Vector Search · Vertex AI.">
+<meta name="description" content="민트투자자문 공모주, IPO 업무 문서에 자연어로 질의하면 원본 수치를 그대로 인용해 답하는 사내 RAG. 파싱→표 인지 청킹→하이브리드 검색→재순위→생성→자가검증. Cloud Run, BigQuery Vector Search, Vertex AI.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -14,12 +14,12 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://stockhedge.github.io/portfolio/06rag.html">
 <meta property="og:title" content="06RAG — 사내 문서 RAG 시스템 | 강지호">
-<meta property="og:description" content="공모주·IPO 문서에 물으면 원본 수치를 변형 없이 인용해 답하는 사내 RAG. 근거 출처를 1급 요소로 승격. 16,516줄 · 색인 17,354청크.">
+<meta property="og:description" content="공모주, IPO 문서에 물으면 원본 수치를 변형 없이 인용해 답하는 사내 RAG. 근거 출처를 1급 요소로 승격. 16,516줄, 색인 17,354청크.">
 <meta property="og:image" content="https://stockhedge.github.io/portfolio/assets/img/profile.jpg">
 <meta property="og:image:alt" content="강지호 프로필 사진.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="06RAG — 사내 문서 RAG 시스템 | 강지호">
-<meta name="twitter:description" content="공모주·IPO 문서에 물으면 원본 수치를 변형 없이 인용해 답하는 사내 RAG. 근거 출처를 1급 요소로 승격. 16,516줄 · 색인 17,354청크.">
+<meta name="twitter:description" content="공모주, IPO 문서에 물으면 원본 수치를 변형 없이 인용해 답하는 사내 RAG. 근거 출처를 1급 요소로 승격. 16,516줄, 색인 17,354청크.">
 <meta name="twitter:image" content="https://stockhedge.github.io/portfolio/assets/img/profile.jpg">
 <meta name="theme-color" content="#1B64DA">
 
@@ -347,51 +347,50 @@ figcaption b{color:var(--ink-900); font-weight:600}
   .scale .n{font-size:1.125rem}
 }
 </style>
+<link rel="stylesheet" href="assets/css/refresh.css">
 </head>
-<body>
+<body class="pf-refresh">
 
+<a class="pf-skip" href="#main-content">본문 건너뛰기</a>
 <nav class="pf-nav" aria-label="포트폴리오 내비게이션">
   <div class="pf-nav__in">
     <a class="pf-nav__brand" href="index.html"><span class="pf-nav__mark" aria-hidden="true"></span>강지호&nbsp;<b>Portfolio</b></a>
     <ul class="pf-nav__list">
       <li><a href="index.html">프로필</a></li>
-      <li><a href="assethedge.html">에셋헷지</a></li>
-      <li><a href="aiwebbuilder.html">AI 웹빌더</a></li>
-      <li><a href="finple.html">FinPle</a></li>
-      <li><a href="stockmate.html">스탁메이트</a></li>
-      <li><a href="06rag.html" aria-current="page">06RAG</a></li>
-      <li><a href="ai-beta-tester.html">AI 베타테스터</a></li>
+      <li><a href="finple.html">핀플</a></li>
+      <li><a href="betagroups.html">베타그룹스</a></li>
+      <li><a href="archive.html">아카이브</a></li>
     </ul>
     <a class="pf-nav__cta" href="mailto:jihono55@gmail.com">연락하기</a>
   </div>
 </nav>
 
-<main>
+<main id="main-content" tabindex="-1">
 
 <!-- ══════════════════ HERO ══════════════════ -->
 <header class="hero">
   <div class="wrap hero-in">
-    <span class="eyebrow"><span class="dot" aria-hidden="true"></span>사내 시스템 · 민트투자자문 · 2026</span>
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span>사내 시스템, 민트투자자문, 2026</span>
     <h1>수치를 <em>지어내지 않는</em><br>사내 문서 RAG</h1>
     <p class="hero-lede">
-      공모주·IPO 업무 문서(락업 해제일·배정내역·펀드 보유·거래내역)에 자연어로 물으면
+      공모주, IPO 업무 문서(락업 해제일, 배정내역, 펀드 보유, 거래내역)에 자연어로 물으면
       <b>원본 수치를 변형 없이 인용해</b> 답하는 사내 시스템입니다.
-      금융 문서 QA에서 신뢰의 핵심은 답이 아니라 <b>그 수치가 어느 문서·시트의 어느 행에서 왔는가</b>이므로,
+      금융 문서 QA에서 신뢰의 핵심은 답이 아니라 <b>그 수치가 어느 문서, 시트의 어느 행에서 왔는가</b>이므로,
       근거 출처를 각주가 아니라 1급 요소로 승격했습니다.
     </p>
 
     <dl class="hero-meta">
       <div><dt>기간</dt><dd class="mono">2026.07.08 – 07.16</dd></div>
-      <div><dt>역할</dt><dd>설계 · 구현 · 배포 단독</dd></div>
-      <div><dt>배포</dt><dd>Cloud Run · 서울 리전</dd></div>
-      <div><dt>접근</dt><dd>IAP · Workspace SSO</dd></div>
+      <div><dt>역할</dt><dd>설계, 구현, 배포 단독</dd></div>
+      <div><dt>배포</dt><dd>Cloud Run, 서울 리전</dd></div>
+      <div><dt>접근</dt><dd>IAP, Workspace SSO</dd></div>
     </dl>
 
     <dl class="stats">
-      <div><dd class="tnum">16,516<span class="unit">줄</span></dd><dt>Python · TypeScript<br>98개 파일</dt></div>
+      <div><dd class="tnum">16,516<span class="unit">줄</span></dd><dt>Python, TypeScript<br>98개 파일</dt></div>
       <div><dd class="tnum">119<span class="unit">건</span></dd><dt>테스트 함수<br>15개 스위트</dt></div>
       <div><dd class="tnum">17,354<span class="unit">청크</span></dd><dt>BigQuery 색인<br>OCR 2,262장 포함</dt></div>
-      <div><dd class="tnum">22<span class="unit">개</span></dd><dt>API 엔드포인트<br>Flask · SPA 동거</dt></div>
+      <div><dd class="tnum">22<span class="unit">개</span></dd><dt>API 엔드포인트<br>Flask, SPA 동거</dt></div>
       <div><dd class="tnum">9<span class="unit">일</span></dd><dt>첫 커밋 → 라이브<br>25 커밋</dt></div>
     </dl>
   </div>
@@ -414,19 +413,19 @@ figcaption b{color:var(--ink-900); font-weight:600}
       <div class="panel panel--problem">
         <h3>Problem</h3>
         <ul>
-          <li>공모주 실무 자료가 Google Drive에 <b>xlsx·pdf·hwp·pptx·이미지</b>로 흩어져 있고, 같은 수치가 여러 파일에 파생돼 있다</li>
-          <li>엑셀 <b>병합 셀·다단 헤더</b>를 일반 파서로 읽으면 값이 행과 어긋나 조용히 오독한다</li>
+          <li>공모주 실무 자료가 Google Drive에 <b>xlsx, pdf, hwp, pptx, 이미지</b>로 흩어져 있고, 같은 수치가 여러 파일에 파생돼 있다</li>
+          <li>엑셀 <b>병합 셀, 다단 헤더</b>를 일반 파서로 읽으면 값이 행과 어긋나 조용히 오독한다</li>
           <li>"이 수치 어디서 나왔냐"를 되짚을 수 없으면 <b>감사 추적이 끊긴다</b></li>
-          <li>문서에 비밀번호·계좌번호가 섞여 있어, 색인 자체가 <b>유출 경로</b>가 된다</li>
+          <li>문서에 비밀번호, 계좌번호가 섞여 있어, 색인 자체가 <b>유출 경로</b>가 된다</li>
         </ul>
       </div>
       <div class="panel panel--solution">
         <h3>Solution</h3>
         <ul>
           <li><b>Layout-Aware 파싱</b> — 병합 셀 forward-fill, 헤더를 청크마다 반복해 행이 잘리지 않게 한다</li>
-          <li><b>하이브리드 검색</b> — 의미(벡터)와 정확 매칭(BM25)을 RRF로 융합. 종목명·펀드명은 BM25가 잡는다</li>
-          <li><b>근거 강제</b> — 답변의 모든 수치에 파일·시트·행이 붙고, 자료에 없으면 <code>제공된 자료에서 확인되지 않습니다</code></li>
-          <li><b>자격증명 4층 방어</b> — 색인 제외 · 청크 레닥션 · OCR 캐시 마스킹 · 감사 로그 컬럼 게이트</li>
+          <li><b>하이브리드 검색</b> — 의미(벡터)와 정확 매칭(BM25)을 RRF로 융합. 종목명, 펀드명은 BM25가 잡는다</li>
+          <li><b>근거 강제</b> — 답변의 모든 수치에 파일, 시트, 행이 붙고, 자료에 없으면 <code>제공된 자료에서 확인되지 않습니다</code></li>
+          <li><b>자격증명 4층 방어</b> — 색인 제외, 청크 레닥션, OCR 캐시 마스킹, 감사 로그 컬럼 게이트</li>
         </ul>
       </div>
     </div>
@@ -437,10 +436,10 @@ figcaption b{color:var(--ink-900); font-weight:600}
 <section class="sec sec--ink" id="pipeline">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="kicker">Signature · Pipeline</div>
+      <div class="kicker">Signature, Pipeline</div>
       <h2>7단계 파이프라인 — 단계마다 다른 모델을 쓴다</h2>
       <p>
-        판단 폭이 좁은 단계(재작성·재순위)는 저비용 모델로 고정하고, 생성에만 상위 모델을 씁니다.
+        판단 폭이 좁은 단계(재작성, 재순위)는 저비용 모델로 고정하고, 생성에만 상위 모델을 씁니다.
         임베딩과 벡터 검색은 <span class="mono">asia-northeast3</span>(서울)에 두어
         고객 금융 데이터가 국내를 벗어나지 않게 했습니다.
       </p>
@@ -449,8 +448,8 @@ figcaption b{color:var(--ink-900); font-weight:600}
     <div class="pipe">
       <article class="stage reveal">
         <h3>파싱</h3>
-        <p>확장자별 디스패치. 병합 셀 forward-fill로 값과 행을 붙들고, 수치·단위는 변형하지 않는다.</p>
-        <span class="tag">xlsx · pdf · hwp · docx · pptx · csv · 이미지</span>
+        <p>확장자별 디스패치. 병합 셀 forward-fill로 값과 행을 붙들고, 수치, 단위는 변형하지 않는다.</p>
+        <span class="tag">xlsx, pdf, hwp, docx, pptx, csv, 이미지</span>
       </article>
       <article class="stage reveal">
         <h3>표 인지 청킹</h3>
@@ -459,18 +458,18 @@ figcaption b{color:var(--ink-900); font-weight:600}
       </article>
       <article class="stage reveal">
         <h3>중복 제거</h3>
-        <p>사본·구버전이 검색을 오염시킨다. MinHash로 근접중복 파일쌍을 접고 최신본만 남긴다.</p>
-        <span class="tag">MinHash 128 perm · eq 0.90</span>
+        <p>사본, 구버전이 검색을 오염시킨다. MinHash로 근접중복 파일쌍을 접고 최신본만 남긴다.</p>
+        <span class="tag">MinHash 128 perm, eq 0.90</span>
       </article>
       <article class="stage reveal">
         <h3>임베딩</h3>
-        <p>질의와 문서에 비대칭 <span class="mono">task_type</span>을 적용하고 병렬 호출한다. 로컬·프로덕션이 같은 모델을 공유해 벡터가 호환된다.</p>
-        <span class="tag">text-multilingual-embedding-002 · 768d</span>
+        <p>질의와 문서에 비대칭 <span class="mono">task_type</span>을 적용하고 병렬 호출한다. 로컬, 프로덕션이 같은 모델을 공유해 벡터가 호환된다.</p>
+        <span class="tag">text-multilingual-embedding-002, 768d</span>
       </article>
       <article class="stage is-key reveal">
         <h3>하이브리드 검색</h3>
-        <p>벡터(의미)와 BM25(종목명·펀드명 정확 매칭)를 RRF로 융합한 뒤 ACL 필터와 Time Decay를 얹는다.</p>
-        <span class="tag">RRF k=60 · λ 0.3 · τ 365일</span>
+        <p>벡터(의미)와 BM25(종목명, 펀드명 정확 매칭)를 RRF로 융합한 뒤 ACL 필터와 Time Decay를 얹는다.</p>
+        <span class="tag">RRF k=60, λ 0.3, τ 365일</span>
       </article>
       <article class="stage reveal">
         <h3>재순위</h3>
@@ -478,9 +477,9 @@ figcaption b{color:var(--ink-900); font-weight:600}
         <span class="tag">gemini-3.1-flash-lite</span>
       </article>
       <article class="stage reveal">
-        <h3>생성 · 자가검증</h3>
-        <p>수치 충실 프롬프트로 답을 만들고, 생성된 답의 수치·날짜·이름을 근거와 다시 대조해 교정한다.</p>
-        <span class="tag">gemini-3.5-flash · verify</span>
+        <h3>생성, 자가검증</h3>
+        <p>수치 충실 프롬프트로 답을 만들고, 생성된 답의 수치, 날짜, 이름을 근거와 다시 대조해 교정한다.</p>
+        <span class="tag">gemini-3.5-flash, verify</span>
       </article>
     </div>
 
@@ -503,7 +502,7 @@ figcaption b{color:var(--ink-900); font-weight:600}
       <h2>근거를 각주가 아니라 1급 요소로</h2>
       <p>
         화면당 시그니처는 하나입니다 — <b>근거 출처 카드</b>.
-        파일명·시트·행·관련도를 드러내고, 펼치면 그 수치가 실제로 적혀 있던 원본 행이 그대로 나옵니다.
+        파일명, 시트, 행, 관련도를 드러내고, 펼치면 그 수치가 실제로 적혀 있던 원본 행이 그대로 나옵니다.
         나머지 UI는 조용히 물러나 데이터가 주인공이 되게 했습니다.
       </p>
     </div>
@@ -513,14 +512,14 @@ figcaption b{color:var(--ink-900); font-weight:600}
         <div class="frame">
           <div class="frame-bar" aria-hidden="true">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="url">06rag · 찾기 — 답변과 근거</span>
+            <span class="url">06rag, 찾기 — 답변과 근거</span>
           </div>
           <img src="assets/06rag/answer-sources.webp" width="1568" height="744"
                alt="06RAG 질의 응답 화면. 산일전기 매도가능일 질문에 대해 확약구분별 수량과 매도가능일이 담긴 표로 답하고, 아래에 근거 출처 카드 4건이 관련도 점수와 함께 나열되어 있다." loading="eager">
         </div>
         <figcaption>
           <b>답변 + 근거 출처 카드</b> — 표는 마크다운으로 렌더링되고, 수치는 <code>tabular-nums</code>로 세로 정렬됩니다.
-          근거 4건에는 각각 파일명·시트·행 번호와 관련도 막대가 붙습니다.
+          근거 4건에는 각각 파일명, 시트, 행 번호와 관련도 막대가 붙습니다.
           하단의 <b>✎ 편집</b> 칩은 검색에서 편집 탭으로 넘어가는 브리지로, 근거 파일을 그대로 편집 대상에 고정합니다.
         </figcaption>
       </figure>
@@ -542,7 +541,7 @@ figcaption b{color:var(--ink-900); font-weight:600}
           <div class="frame">
             <div class="frame-bar" aria-hidden="true">
               <span class="d"></span><span class="d"></span><span class="d"></span>
-              <span class="url">06rag · 빈 상태</span>
+              <span class="url">06rag, 빈 상태</span>
             </div>
             <img src="assets/06rag/empty-state.webp" width="1568" height="744"
                  alt="06RAG 빈 상태 화면. 무엇을 찾아드릴까요 문구와 함께 추천 질의 4개가 칩으로 제시되고, 좌측에 내 대화와 팀 이력 목록이 있다." loading="lazy">
@@ -556,19 +555,19 @@ figcaption b{color:var(--ink-900); font-weight:600}
           <div class="frame">
             <div class="frame-bar" aria-hidden="true">
               <span class="d"></span><span class="d"></span><span class="d"></span>
-              <span class="url">06rag · 편집 · 산출</span>
+              <span class="url">06rag, 편집, 산출</span>
             </div>
             <img src="assets/06rag/edit-tab.webp" width="1568" height="744"
-                 alt="문서 편집·산출 탭 화면. 문서 편집, 차트 생성, 이미지 편집 3개 모드가 있고 원본은 그대로 두고 사본을 출력폴더에 산출한다는 안내가 있다." loading="lazy">
+                 alt="문서 편집, 산출 탭 화면. 문서 편집, 차트 생성, 이미지 편집 3개 모드가 있고 원본은 그대로 두고 사본을 출력폴더에 산출한다는 안내가 있다." loading="lazy">
           </div>
-          <figcaption><b>편집 · 산출</b> — 자연어 지시를 셀 좌표로 매핑해 미리보기를 만들고, 수락 시 <b>원본이 아니라 출력폴더에 사본</b>을 만듭니다.</figcaption>
+          <figcaption><b>편집, 산출</b> — 자연어 지시를 셀 좌표로 매핑해 미리보기를 만들고, 수락 시 <b>원본이 아니라 출력폴더에 사본</b>을 만듭니다.</figcaption>
         </figure>
 
         <figure class="shot reveal">
           <div class="frame">
             <div class="frame-bar" aria-hidden="true">
               <span class="d"></span><span class="d"></span><span class="d"></span>
-              <span class="url">06rag · 다크 모드</span>
+              <span class="url">06rag, 다크 모드</span>
             </div>
             <img src="assets/06rag/dark-mode.webp" width="1568" height="744"
                  alt="06RAG 다크 모드 화면. 같은 답변과 근거 카드가 어두운 배경의 별도 팔레트로 표시된다." loading="lazy">
@@ -579,10 +578,10 @@ figcaption b{color:var(--ink-900); font-weight:600}
     </div>
 
     <p class="disclosure reveal">
-      <b>화면에 대한 고지</b> — 위 캡처는 저장소의 실제 프런트엔드(React 18 · Vite)를 로컬에서 구동해 찍은 것으로,
-      컴포넌트·CSS·디자인 토큰은 운영 코드 그대로입니다.
+      <b>화면에 대한 고지</b> — 위 캡처는 저장소의 실제 프런트엔드(React 18, Vite)를 로컬에서 구동해 찍은 것으로,
+      컴포넌트, CSS, 디자인 토큰은 운영 코드 그대로입니다.
       다만 백엔드는 사내 GCP 자격증명과 실제 고객 문서가 필요해 이 환경에서 구동할 수 없으므로,
-      <b>질의 응답 내용과 파일명·수치는 API 계약에 맞춘 시연용 샘플</b>입니다. 실제 사내 데이터가 아닙니다.
+      <b>질의 응답 내용과 파일명, 수치는 API 계약에 맞춘 시연용 샘플</b>입니다. 실제 사내 데이터가 아닙니다.
     </p>
   </div>
 </section>
@@ -615,7 +614,7 @@ figcaption b{color:var(--ink-900); font-weight:600}
           </div>
           <div class="cell cell--result">
             <h4>조치</h4>
-            <p><span class="mono">modifiedTime</span> 게이트를 넣어, 미변경 파일은 재파싱 대신 <b>BigQuery의 기존 청크를 재사용</b>하게 했습니다. 재파싱·재임베딩 0. 다만 게이트는 데이터 손실 위험을 만들므로 안전장치를 함께 넣었습니다 — 트립와이어 분모를 활성 청크로 한정하고, orphan 삭제 스코프를 활성 파일로 좁히고, <b>동결된 파일에 자격증명 컬럼이 있으면 강제로 재파싱</b>해 보안 가드가 자가치유되게 했습니다.</p>
+            <p><span class="mono">modifiedTime</span> 게이트를 넣어, 미변경 파일은 재파싱 대신 <b>BigQuery의 기존 청크를 재사용</b>하게 했습니다. 재파싱, 재임베딩 0. 다만 게이트는 데이터 손실 위험을 만들므로 안전장치를 함께 넣었습니다 — 트립와이어 분모를 활성 청크로 한정하고, orphan 삭제 스코프를 활성 파일로 좁히고, <b>동결된 파일에 자격증명 컬럼이 있으면 강제로 재파싱</b>해 보안 가드가 자가치유되게 했습니다.</p>
           </div>
         </div>
       </article>
@@ -628,7 +627,7 @@ figcaption b{color:var(--ink-900); font-weight:600}
         <div class="case-body">
           <div class="cell">
             <h4>증상</h4>
-            <p>"홀딩" 관련 질의를 하면 파생 문서만 걸리고, 그 수치가 실제로 계산된 <b>원천 문서(배정내역·명세부)가 top-K에 들어오지 않았습니다</b>.</p>
+            <p>"홀딩" 관련 질의를 하면 파생 문서만 걸리고, 그 수치가 실제로 계산된 <b>원천 문서(배정내역, 명세부)가 top-K에 들어오지 않았습니다</b>.</p>
           </div>
           <div class="cell">
             <h4>1차 완화와 그 한계</h4>
@@ -649,7 +648,7 @@ figcaption b{color:var(--ink-900); font-weight:600}
         <div class="case-body">
           <div class="cell">
             <h4>위험</h4>
-            <p>업무 문서에는 비밀번호·보안카드·계좌번호가 섞여 있습니다. 이미지 <b>2,262장을 일괄 OCR</b>하기로 한 시점에, 텍스트화된 자격증명이 여러 저장 계층에 평문으로 남게 된다는 게 드러났습니다.</p>
+            <p>업무 문서에는 비밀번호, 보안카드, 계좌번호가 섞여 있습니다. 이미지 <b>2,262장을 일괄 OCR</b>하기로 한 시점에, 텍스트화된 자격증명이 여러 저장 계층에 평문으로 남게 된다는 게 드러났습니다.</p>
           </div>
           <div class="cell">
             <h4>계층별 갭</h4>
@@ -670,7 +669,7 @@ figcaption b{color:var(--ink-900); font-weight:600}
         <div class="case-body">
           <div class="cell">
             <h4>문제</h4>
-            <p>모델·프롬프트·검색 파라미터를 바꾸면 어제까지 맞던 답이 조용히 틀려질 수 있습니다. RAG는 <b>회귀가 눈에 안 보이는</b> 시스템입니다.</p>
+            <p>모델, 프롬프트, 검색 파라미터를 바꾸면 어제까지 맞던 답이 조용히 틀려질 수 있습니다. RAG는 <b>회귀가 눈에 안 보이는</b> 시스템입니다.</p>
           </div>
           <div class="cell">
             <h4>LLM judge를 안 쓴 이유</h4>
@@ -678,7 +677,7 @@ figcaption b{color:var(--ink-900); font-weight:600}
           </div>
           <div class="cell cell--result">
             <h4>골든셋 회귀 하네스</h4>
-            <p>운영 질의 로그에서 사람이 검증한 정답을 <b>골든셋으로 동결</b>하고, 변경 후 파이프라인을 재실행해 핵심 날짜·수치가 보존되는지 검사합니다. <b>날짜 커버리지 100%가 하드 게이트</b>, 수치는 90%. 테이블은 append-only로 두어 스트리밍 버퍼 DML 제약을 피했고, 하네스는 Cloud Run Job으로 분리해 스케줄 실행합니다.</p>
+            <p>운영 질의 로그에서 사람이 검증한 정답을 <b>골든셋으로 동결</b>하고, 변경 후 파이프라인을 재실행해 핵심 날짜, 수치가 보존되는지 검사합니다. <b>날짜 커버리지 100%가 하드 게이트</b>, 수치는 90%. 테이블은 append-only로 두어 스트리밍 버퍼 DML 제약을 피했고, 하네스는 Cloud Run Job으로 분리해 스케줄 실행합니다.</p>
           </div>
         </div>
       </article>
@@ -694,30 +693,30 @@ figcaption b{color:var(--ink-900); font-weight:600}
       <h2>키 없는 운영, 서울에 머무는 데이터</h2>
       <p>
         서비스 계정 키 파일을 만들지 않았습니다. 프로덕션 자격은 Cloud Run 런타임 서비스 계정이고,
-        SMTP 같은 외부 자격만 Secret Manager에서 런타임에 가져옵니다 — 코드·이미지·환경변수 어디에도 비밀이 없습니다.
+        SMTP 같은 외부 자격만 Secret Manager에서 런타임에 가져옵니다 — 코드, 이미지, 환경변수 어디에도 비밀이 없습니다.
       </p>
     </div>
 
     <div class="arch reveal">
       <div class="arch-col">
         <h3>Serving</h3>
-        <div class="arch-item"><b>API + SPA</b><span>Cloud Run · rag-api</span></div>
+        <div class="arch-item"><b>API + SPA</b><span>Cloud Run, rag-api</span></div>
         <div class="arch-item"><b>컨테이너</b><span>멀티스테이지 (node → python)</span></div>
-        <div class="arch-item"><b>인증</b><span>IAP · Workspace SSO</span></div>
+        <div class="arch-item"><b>인증</b><span>IAP, Workspace SSO</span></div>
         <div class="arch-item"><b>질의자 신원</b><span>X-Goog-Authenticated-User-Email</span></div>
       </div>
       <div class="arch-col">
         <h3>Data</h3>
         <div class="arch-item"><b>벡터 검색</b><span>BigQuery VECTOR_SEARCH</span></div>
-        <div class="arch-item"><b>로컬 동형 저장소</b><span>NumPy · ChromaDB</span></div>
-        <div class="arch-item"><b>파생 테이블</b><span>lockup · lineage · cards</span></div>
-        <div class="arch-item"><b>운영 로그</b><span>query_log · feedback · edit_log</span></div>
+        <div class="arch-item"><b>로컬 동형 저장소</b><span>NumPy, ChromaDB</span></div>
+        <div class="arch-item"><b>파생 테이블</b><span>lockup, lineage, cards</span></div>
+        <div class="arch-item"><b>운영 로그</b><span>query_log, feedback, edit_log</span></div>
       </div>
       <div class="arch-col">
         <h3>Jobs</h3>
-        <div class="arch-item"><b>야간 동기화</b><span>rag-sync · 03:00 KST</span></div>
+        <div class="arch-item"><b>야간 동기화</b><span>rag-sync, 03:00 KST</span></div>
         <div class="arch-item"><b>회귀 평가</b><span>rag-eval</span></div>
-        <div class="arch-item"><b>락업 D-day 알림</b><span>rag-lockup-alert · D-7 · D-1</span></div>
+        <div class="arch-item"><b>락업 D-day 알림</b><span>rag-lockup-alert, D-7, D-1</span></div>
         <div class="arch-item"><b>스케줄</b><span>Cloud Scheduler</span></div>
       </div>
     </div>
@@ -734,12 +733,12 @@ figcaption b{color:var(--ink-900); font-weight:600}
           <span class="is-key">Python 3.11</span><span class="is-key">Flask</span>
           <span>google-cloud-bigquery</span><span>google-api-python-client</span>
           <span>rank_bm25</span><span>datasketch (MinHash)</span>
-          <span>openpyxl</span><span>pdfplumber</span><span>python-docx · pptx</span>
+          <span>openpyxl</span><span>pdfplumber</span><span>python-docx, pptx</span>
           <span>Pillow</span>
         </dd>
       </div>
       <div class="spec-row">
-        <dt>AI · 검색</dt>
+        <dt>AI, 검색</dt>
         <dd class="chips">
           <span class="is-key">Vertex AI</span>
           <span class="is-key">gemini-3.5-flash</span>
@@ -753,7 +752,7 @@ figcaption b{color:var(--ink-900); font-weight:600}
         <dt>프론트엔드</dt>
         <dd class="chips">
           <span class="is-key">React 18</span><span class="is-key">TypeScript</span>
-          <span>Vite 6</span><span>react-markdown · remark-gfm</span>
+          <span>Vite 6</span><span>react-markdown, remark-gfm</span>
           <span>OKLCH 디자인 토큰</span><span>다크 모드 별도 팔레트</span><span>WCAG AA</span>
         </dd>
       </div>
@@ -776,14 +775,14 @@ figcaption b{color:var(--ink-900); font-weight:600}
       <div class="spec-row">
         <dt>입력 포맷</dt>
         <dd class="chips">
-          <span>xlsx · xls</span><span>pdf</span><span>hwp · hwpx</span>
-          <span>docx · pptx</span><span>csv</span>
+          <span>xlsx, xls</span><span>pdf</span><span>hwp, hwpx</span>
+          <span>docx, pptx</span><span>csv</span>
           <span>이미지 8종 (Gemini 멀티모달 OCR)</span>
-          <span>텔레그램 · 카카오톡 export</span>
+          <span>텔레그램, 카카오톡 export</span>
         </dd>
       </div>
       <div class="spec-row">
-        <dt>품질 · 보안</dt>
+        <dt>품질, 보안</dt>
         <dd class="chips">
           <span class="is-key">pytest 119건</span>
           <span>골든셋 회귀 하네스</span><span>ACL 질의 필터</span>
@@ -801,29 +800,29 @@ figcaption b{color:var(--ink-900); font-weight:600}
     <div class="sec-head reveal">
       <div class="kicker">Scale</div>
       <h2>개발 규모</h2>
-      <p>2026년 7월 8일 첫 커밋부터 7월 16일까지 9일간, 설계·구현·배포를 혼자 수행했습니다.</p>
+      <p>2026년 7월 8일 첫 커밋부터 7월 16일까지 9일간, 설계, 구현, 배포를 혼자 수행했습니다.</p>
     </div>
 
     <div class="scale reveal">
       <div>
         <div class="n tnum">9,896<span class="unit">줄</span></div>
         <div class="l">백엔드</div>
-        <div class="s">Python 51개 파일 · src 모듈 44개</div>
+        <div class="s">Python 51개 파일, src 모듈 44개</div>
       </div>
       <div>
         <div class="n tnum">3,230<span class="unit">줄</span></div>
         <div class="l">프론트엔드</div>
-        <div class="s">React · TypeScript 19개 파일</div>
+        <div class="s">React, TypeScript 19개 파일</div>
       </div>
       <div>
         <div class="n tnum">2,594<span class="unit">줄</span></div>
         <div class="l">테스트</div>
-        <div class="s">함수 119개 · 15개 스위트</div>
+        <div class="s">함수 119개, 15개 스위트</div>
       </div>
       <div>
         <div class="n tnum">442<span class="unit">줄</span></div>
-        <div class="l">인프라 · 배포</div>
-        <div class="s">배포 스크립트 7개 · 스키마 · Dockerfile</div>
+        <div class="l">인프라, 배포</div>
+        <div class="s">배포 스크립트 7개, 스키마, Dockerfile</div>
       </div>
       <div>
         <div class="n tnum">25<span class="unit">커밋</span></div>
@@ -834,7 +833,7 @@ figcaption b{color:var(--ink-900); font-weight:600}
 
     <p class="note">
       본문 수치는 저장소에서 직접 계측한 값입니다. 코드 규모는 소스 집계(생성 파일 <span class="mono">package-lock.json</span> 제외),
-      파이프라인 파라미터와 모델명은 <span class="mono">config.py</span>·<span class="mono">cloud/deploy.md</span> 기준입니다
+      파이프라인 파라미터와 모델명은 <span class="mono">config.py</span>, <span class="mono">cloud/deploy.md</span> 기준입니다
       — 저장소 <span class="mono">README.md</span>에는 이전 세대 모델명이 남아 있어, 코드를 진실의 원천으로 삼았습니다.
       색인 청크 수와 OCR 처리량은 운영 로그에 기록된 실측치입니다.
       저장소는 사내 자료를 다루므로 private이며, 코드 열람이 필요하시면 이메일로 요청해 주세요.
@@ -844,20 +843,16 @@ figcaption b{color:var(--ink-900); font-weight:600}
 
 </main>
 
-<div class="pf-foot">
+<footer class="pf-foot">
   <div class="pf-foot__in">
-    <nav class="pf-pager" aria-label="프로젝트 이동">
-      <a href="stockmate.html"><span class="pf-pager__k">← 이전</span><span class="pf-pager__v">스탁메이트 — KOSPI 종목 비교 서비스</span></a>
-      <a class="is-next" href="ai-beta-tester.html"><span class="pf-pager__k">다음 →</span><span class="pf-pager__v">AI 베타테스터 · 커뮤니티 다이제스트</span></a>
-    </nav>
+    <nav class="pf-pager" aria-label="프로젝트 이동"><a href="index.html#work"><span class="pf-pager__v">대표 프로젝트</span></a><a class="is-next" href="archive.html"><span class="pf-pager__v">프로젝트 아카이브 <span aria-hidden="true">→</span></span></a></nav>
     <div class="pf-foot__meta">
-      <span>© 2026 강지호 · Kang Ji Ho</span>
-      <a href="mailto:jihono55@gmail.com">jihono55@gmail.com</a>
-      <a href="https://github.com/StockHedge" target="_blank" rel="noopener">github.com/StockHedge</a>
-      <span class="pf-sp">본문 수치는 저장소·운영 데이터 실측값입니다</span>
+      <span>© 2026 강지호</span>
+      <a href="mailto:jihono55@gmail.com">이메일</a>
+      <a href="https://github.com/StockHedge">GitHub</a>
     </div>
   </div>
-</div>
+</footer>
 
 <script>
 // 스크롤 진입 페이드업. opacity/transform 만 건드려 리플로우를 만들지 않는다.
