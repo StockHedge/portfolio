@@ -126,7 +126,7 @@
         <article class="pf-beta-feature"><h3>테스터별 의견</h3><p>나이, 국가와 사용 맥락이 다른 페르소나별 평가를 한 화면에서 비교합니다.</p></article>
         <article class="pf-beta-feature"><h3>Android 게임 플레이</h3><p>기기에서 게임을 직접 조작하고 플레이 장면을 모읍니다. 클라우드 게임 검사는 개발 범위에 들어 있지 않습니다.</p></article>
         <article class="pf-beta-feature"><h3>근거가 있는 제안</h3><p>평가마다 확인한 화면과 사용자 행동을 연결해 개선 지점을 찾습니다.</p></article>
-        <article class="pf-beta-feature"><h3>실패도 기록</h3><p>로그인이나 화면 준비가 확인되지 않으면 사용 가능하다고 추측하지 않고 확인한 지점을 남깁니다.</p></article>
+        <article class="pf-beta-feature"><h3>접근 범위 표시</h3><p>접근하지 못한 화면은 리포트에 따로 표시합니다.</p></article>
       </div>
     </div>
   </section>
@@ -135,11 +135,10 @@
     <div class="pf-beta-width">
       <article class="pf-beta-case">
         <span class="pf-beta-case-kicker">2026.12 / PROTECTED QA CASE</span>
-        <h2 id="beta-case-title">일정 변경의 기대값과 실제 화면을 대조했습니다.</h2>
-        <p>재예약 흐름을 확인하고 세 여정에서 각 8회의 클릭을 기록했습니다. 수업 시간이 14시에서 10시로 바뀐 점을 화면 근거와 함께 표시했고, 나머지 두 여정의 결과도 따로 대조했습니다.</p>
+        <h2 id="beta-case-title">보호 QA 환경에서 주문부터 리포트까지 확인했습니다.</h2>
+        <p>소유자가 제공한 보호 QA 환경에서 세 사용자 여정을 실행하고, 화면 기록과 테스터 평가를 리포트로 정리했습니다.</p>
         <ul class="pf-beta-evidence">
-          <li><strong>3개 여정</strong>각 8회의 클릭과 브라우저 결과를 연결</li>
-          <li><strong>10시 / 14시</strong>기대 시간과 화면의 차이를 근거로 표시</li>
+          <li><strong>3개 여정</strong>브라우저에서 실행한 사용자 여정</li>
           <li><strong>3명 평가</strong>테스터 의견과 총평을 별도로 정리</li>
         </ul>
       </article>
@@ -170,18 +169,18 @@
       <div class="pf-beta-section-head">
         <span class="pf-beta-count">05 / QUALITY</span>
         <div>
-          <h2 id="beta-choices-title">접근 실패와 불확실성도 그대로 표시합니다.</h2>
-          <p>진단 결과에 확실하지 않은 부분까지 섞이면 제품팀이 잘못된 수정 결정을 내릴 수 있습니다. 베타그룹스는 준비된 범위와 확인되지 않은 범위를 구분합니다.</p>
+          <h2 id="beta-choices-title">검사 범위를 리포트에 밝힙니다.</h2>
+          <p>베타그룹스는 공개 화면과 소유자가 허락한 범위만 검사하고, 그 범위를 리포트에 함께 적습니다.</p>
         </div>
       </div>
       <div class="pf-beta-split">
         <article class="pf-beta-panel">
           <h3>접근하지 못한 화면</h3>
-          <p>로그인이나 제한 화면의 소유 접근이 확인되지 않으면 채점을 진행하지 않습니다. 사용할 수 있는 공개 화면만 관찰하고, 전체 점수를 보류하는 상황을 주문과 결과에 남깁니다.</p>
+          <p>로그인이나 제한 화면은 소유자가 접근을 허락한 경우에만 검사합니다. 그렇지 않으면 공개 화면만 관찰합니다.</p>
         </article>
         <article class="pf-beta-panel">
           <h3>이용자가 다시 볼 수 있는 근거</h3>
-          <p>클릭 대상, 응답과 기대 화면을 연결해 테스터가 관찰 근거를 다시 확인할 수 있게 했습니다.</p>
+          <p>평가에 쓴 화면 자료를 리포트에 함께 남겨 다시 확인할 수 있게 했습니다.</p>
         </article>
       </div>
     </div>
@@ -214,8 +213,8 @@
           <h2 id="beta-now-title">로컬에서 제품을 만들고 보호 QA에서 과정을 확인합니다.</h2>
           <p>공개 베타를 준비하면서 보호 QA 웹에서 검사 주문과 리포트 열람을 검증했습니다. Android 게임은 로컬 실행과 시연을 통해 점검합니다.</p>
           <ul class="pf-beta-updates">
-            <li>2026년 12월 8일, 같은 주문의 세 사용자 여정에서 총 24회의 클릭과 결과 근거를 확인했습니다.</li>
-            <li>로컬 모의 환경에서 새 주문, 진행 연결 복구, 리포트 열기 등 279개 검사를 통과했습니다.</li>
+            <li>2026년 12월 8일, 보호 QA 환경에서 한 주문의 세 사용자 여정 리포트를 확인했습니다.</li>
+            <li>로컬 모의 환경에서 새 주문, 리포트 열기 등 279개 검사를 통과했습니다.</li>
           </ul>
           <div class="pf-beta-links">
             <a href="ai-beta-tester.html">이전 AI 베타테스터 기록 보기</a>
